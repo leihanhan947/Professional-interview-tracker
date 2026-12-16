@@ -1,7 +1,8 @@
 {
   "name": "professional-interview-tracker",
+  "version": "1.0.0",
   "private": true,
-  "version": "0.0.0",
+  "description": "本地优先的求职投递与面试进度追踪工具",
   "type": "module",
   "scripts": {
     "dev": "vite",

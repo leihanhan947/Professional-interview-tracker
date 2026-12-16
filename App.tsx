@@ -51,7 +51,7 @@ const App: React.FC = () => {
       total: records.length,
       inProgress: records.filter(r => ['笔试', '初筛', '面试中'].includes(r.status)).length,
       offers: records.filter(r => r.status === 'Offer').length,
-      rejected: records.filter(r => r.subStatus === '拒绝').length // approximate based on new logic
+      rejected: records.filter(r => r.subStatus === '拒绝').length
     };
   }, [records]);
 
@@ -110,7 +110,7 @@ const App: React.FC = () => {
 
   return (
     <div className="min-h-screen flex flex-col md:flex-row">
-      {/* Sidebar - Desktop */}
+      {/* 侧边栏 - 桌面端 */}
       <aside className="w-full md:w-64 bg-white border-r border-gray-100 p-6 flex flex-col fixed h-full z-30 hidden md:flex">
         <div className="flex items-center gap-3 mb-12">
           <div className="w-10 h-10 bg-blue-600 rounded-xl flex items-center justify-center text-white shadow-lg shadow-blue-100">
@@ -160,9 +160,9 @@ const App: React.FC = () => {
         </div>
       </aside>
 
-      {/* Main Content */}
+      {/* 主内容区 */}
       <main className="flex-1 md:ml-64 p-6 md:p-10 pb-24 md:pb-10">
-        {/* Header */}
+        {/* 页头 */}
         <header className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-10">
           <div>
             <h2 className="text-2xl font-extrabold text-slate-800 tracking-tight">
@@ -180,11 +180,11 @@ const App: React.FC = () => {
           </button>
         </header>
 
-        {/* Tab Content */}
+        {/* 标签页内容 */}
         <div className="space-y-8">
           {activeTab === 'dashboard' && (
             <div className="space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-500">
-              {/* Stats Grid */}
+              {/* 统计卡片 */}
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
                 <StatCard label="总投递数" value={stats.total} icon={<Briefcase size={22} />} color="bg-blue-500" />
                 <StatCard label="流程中" value={stats.inProgress} icon={<Clock size={22} />} color="bg-amber-500" />
@@ -193,7 +193,7 @@ const App: React.FC = () => {
               </div>
 
               <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-                {/* Chart Section */}
+                {/* 图表区 */}
                 <div className="lg:col-span-2 bg-white p-8 rounded-3xl border border-gray-100 shadow-sm">
                   <h3 className="text-lg font-bold text-slate-800 mb-8 flex items-center gap-2">
                     <ArrowRightLeft size={20} className="text-blue-500" /> 转化漏斗分析
@@ -218,7 +218,7 @@ const App: React.FC = () => {
                   </div>
                 </div>
 
-                {/* Recent Feed */}
+                {/* 最新动态 */}
                 <div className="bg-white p-8 rounded-3xl border border-gray-100 shadow-sm flex flex-col">
                   <h3 className="text-lg font-bold text-slate-800 mb-6">最新动态</h3>
                   <div className="space-y-4 flex-1 overflow-y-auto max-h-[400px] custom-scrollbar pr-2">
@@ -251,7 +251,7 @@ const App: React.FC = () => {
 
           {(activeTab === 'list' || activeTab === 'kanban') && (
             <div className="space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-500">
-              {/* Toolbar */}
+              {/* 工具栏 */}
               <div className="flex flex-col md:flex-row gap-4">
                 <div className="relative flex-1">
                   <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-300" size={18} />
@@ -326,7 +326,7 @@ const App: React.FC = () => {
           )}
         </div>
 
-        {/* Form Modal */}
+        {/* 表单弹窗 */}
         {isFormOpen && (
           <InterviewForm 
             initialData={editingRecord}
@@ -336,7 +336,7 @@ const App: React.FC = () => {
         )}
       </main>
 
-      {/* Mobile Tab Bar */}
+      {/* 移动端标签栏 */}
       <nav className="md:hidden fixed bottom-0 left-0 right-0 bg-white/80 backdrop-blur-lg border-t border-gray-100 px-6 py-4 flex justify-around items-center z-40 shadow-xl">
         <button 
           onClick={() => setActiveTab('dashboard')}

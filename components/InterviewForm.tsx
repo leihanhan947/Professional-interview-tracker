@@ -35,7 +35,7 @@ const InterviewForm: React.FC<InterviewFormProps> = ({ initialData, onSave, onCa
       }));
     } else {
       if (name === 'status') {
-        // Clear sub-status when main status changes to prevent invalid combinations
+        // 主状态变化时清空细分状态，避免出现无效组合
         setFormData(prev => ({ ...prev, status: value as InterviewStatus, subStatus: undefined }));
       } else {
         setFormData(prev => ({ ...prev, [name]: value }));
@@ -63,7 +63,7 @@ const InterviewForm: React.FC<InterviewFormProps> = ({ initialData, onSave, onCa
         </div>
 
         <form onSubmit={handleSave} className="p-8 space-y-6 overflow-y-auto custom-scrollbar flex-1">
-          {/* Company & Position */}
+          {/* 公司与职位 */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
               <label className="block text-sm font-semibold text-slate-700 mb-1">公司名称 *</label>
@@ -109,7 +109,7 @@ const InterviewForm: React.FC<InterviewFormProps> = ({ initialData, onSave, onCa
               </select>
             </div>
 
-            {/* Conditional Sub-status */}
+            {/* 联动细分状态 */}
             {formData.status === '已投递' && (
               <div>
                 <label className="block text-sm font-semibold text-slate-700 mb-1">投递细分</label>

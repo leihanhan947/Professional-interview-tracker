@@ -17,7 +17,7 @@ const StatCard: React.FC<StatCardProps> = ({ label, value, icon, color, trend })
         <h3 className="text-2xl font-bold text-slate-800">{value}</h3>
         {trend && (
           <p className="text-xs mt-2 text-green-500 font-medium">
-            {trend} <span className="text-gray-400">vs last month</span>
+            {trend} <span className="text-gray-400">较上月</span>
           </p>
         )}
       </div>
